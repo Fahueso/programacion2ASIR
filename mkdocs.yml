@@ -12,7 +12,7 @@ nav:
     - UD5 - Colecciones (Conjuntos y tablas hash): unidades/ud05b.md
   - Recursos:
     - Documentación Dockers: recursos/dockers.md
-    - Documentación VM: recursos/FuncionamientoVM.md
+    - Documentación JVM: recursos/FuncionamientoJVM.md
     - Documentación Java home: recursos/javahome.md
 
   - Ejercicios:
