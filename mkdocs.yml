@@ -10,6 +10,10 @@ nav:
     - UD4 - Programación Orientada a Objetos en Java (estáticos): unidades/ud04b.md
     - UD5 - Colecciones (ArrayList): unidades/ud05.md
     - UD5 - Colecciones (Conjuntos y tablas hash): unidades/ud05b.md
+  - Recursos:
+    - Documentación Dockers: recursos/dockers.md
+    - Documentación VM: recursos/FuncionamientoVM.md
+    - Documentación Java home: recursos/javahome.md
 
   - Ejercicios:
     - UD2 - Practica selectivas: ejercicios/ud02/selectivas.md
