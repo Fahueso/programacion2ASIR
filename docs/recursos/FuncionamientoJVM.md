@@ -262,7 +262,7 @@ Cuando actives esto, verás líneas en la consola parecidas a esta:
 *   **`0.0123456s`**: El programa se detuvo durante 12 milisegundos (el tiempo del "Stop-the-World").
 
 
-### Codigo para probar GC
+### Código para probar GC
 ```java
 import java.util.ArrayList;
 import java.util.List;
