@@ -262,6 +262,63 @@ Cuando actives esto, verás líneas en la consola parecidas a esta:
 *   **`0.0123456s`**: El programa se detuvo durante 12 milisegundos (el tiempo del "Stop-the-World").
 
 
+### Codigo para probar GC
+```java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+public class GcStress {
+
+    // Objetos de larga duración
+    private static final List<byte[]> oldGenObjects = new ArrayList<>();
+
+    public static void main(String[] args) throws Exception {
+
+        Random random = new Random();
+        long iteration = 0;
+
+        System.out.println("PID: " + ProcessHandle.current().pid());
+        System.out.println("GC Stress iniciado...");
+
+        while (true) {
+
+            // Muchos objetos temporales
+            for (int i = 0; i < 10000; i++) {
+                byte[] tmp = new byte[random.nextInt(50_000) + 1_000];
+            }
+
+            // Algunos sobrevivirán y acabarán promocionados
+            if (iteration % 20 == 0) {
+                oldGenObjects.add(new byte[1024 * 1024]); // 1 MB
+            }
+
+            // Liberar parte de los objetos antiguos
+            if (oldGenObjects.size() > 100) {
+                oldGenObjects.subList(0, 50).clear();
+            }
+
+            // Solicitar GC ocasionalmente
+            if (iteration % 100 == 0) {
+                System.gc();
+            }
+
+            if (iteration % 500 == 0) {
+                System.out.printf(
+                    "Iteración=%d | Objetos retenidos=%d%n",
+                    iteration,
+                    oldGenObjects.size()
+                );
+            }
+
+            iteration++;
+
+            Thread.sleep(10);
+        }
+    }
+}
+```
+
 ---
 
 ## 5. Ecosistema: JDK, JRE y JVM
