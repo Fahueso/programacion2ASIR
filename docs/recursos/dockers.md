@@ -8,18 +8,22 @@ Ejecutar una aplicación Java directamente sobre el sistema operativo ("Bare Met
 
 ### A. Aislamiento de Dependencias (Dependency Hell)
 En un servidor tradicional, instalar varias versiones de Java (ej. Java 8 y Java 17) para diferentes aplicaciones provoca conflictos de rutas y variables de entorno (`JAVA_HOME`).
+
 *   **Solución Docker:** Cada contenedor es una burbuja independiente. La aplicación A puede llevar Java 8 y la aplicación B Java 17 en el mismo servidor sin enterarse la una de la otra.
 
 ### B. Control Estricto de Recursos (El Muro de RAM)
 Java es conocido por intentar reservar la mayor cantidad de memoria posible. Un error de configuración en el Heap (`-Xmx`) puede provocar que la aplicación consuma toda la RAM del servidor, provocando que el sistema operativo colapse.
+
 *   **Solución Docker:** Docker impone un límite físico. Si definimos un límite de 512MB, el contenedor no puede excederlo, protegiendo la estabilidad del resto del servidor.
 
 ### C. Portabilidad e Inmutabilidad
 El despliegue tradicional depende de que el servidor de destino esté configurado exactamente igual que el de pruebas.
+
 *   **Solución Docker:** La imagen es inmutable. Lo que se probó en el entorno de desarrollo es exactamente lo mismo que se despliega en producción. Se elimina el riesgo de "en mi máquina funcionaba".
 
 ### D. Ciclo de Vida Limpio
 Las instalaciones manuales dejan residuos (archivos temporales, logs dispersos, configuraciones huérfanas).
+
 *   **Solución Docker:** Los contenedores son efímeros. Para actualizar o limpiar, se destruye el contenedor y se lanza uno nuevo. El servidor permanece limpio.
 
 ---
@@ -63,11 +67,13 @@ Dependiendo de la naturaleza de la aplicación, el administrador debe elegir la 
 
 ### A. Tareas Efímeras (Jobs / Scripts)
 Para programas que realizan una tarea y luego terminan.
+
 *   **Comando:** `docker run --rm -m 256m mi-app-java`
 *   **Clave:** El flag `--rm` elimina el contenedor automáticamente al finalizar, evitando la acumulación de "contenedores zombie".
 
 ### B. Servicios Permanentes (API / Web / Backend)
 Para aplicaciones que deben estar activas 24/7.
+
 *   **Comando:** `docker run -d --name mi-servicio --restart always -m 512m mi-app-java`
 *   **Claves:**
     *   `-d`: Ejecuta en segundo plano (detached).
@@ -81,13 +87,3 @@ Para aplicaciones que deben estar activas 24/7.
 *   **Entrar al contenedor para inspección:** `docker exec -it mi-servicio sh`
 
 ---
-
-## 4. Matriz de Decisión: Ejecución Directa vs Docker
-
-| Situación | Ejecución Directa (`java -jar`) | Ejecución en Docker | Recomendación SysAdmin |
-| :--- | :--- | :--- | :--- |
-| **Múltiples versiones de Java** | Conflictos de `JAVA_HOME` | Aislamiento total | **Docker** |
-| **Control de RAM** | Basado en confianza (`-Xmx`) | Límite físico forzado | **Docker** |
-| **Actualización de App** | Reemplazo manual de archivos | Cambio de imagen y restart | **Docker** |
-| **Seguridad** | Riesgo de acceso root al SO | Usuario limitado en contenedor | **Docker** |
-| **Velocidad de despliegue** | Lenta (Instalar $\rightarrow$ Configurar) | Instantánea (`docker run`) | **Docker** |

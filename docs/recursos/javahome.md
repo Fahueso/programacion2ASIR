@@ -106,7 +106,3 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 
 que es exactamente el directorio raíz que esperan la mayoría de herramientas Java para localizar el JDK y sus bibliotecas.
 
-### 📌 Resumen para los apuntes:
-*   **`JAVA_HOME`**: Directorio raíz de la instalación de Java.
-*   **Uso**: Obligatorio para que herramientas externas (servidores, IDEs, build tools) encuentren la JVM.
-*   **Relación**: `JAVA_HOME` $\rightarrow$ apunta a la carpeta $\rightarrow$ la carpeta `/bin` se añade al `PATH` $\rightarrow$ el comando `java` funciona.

@@ -4,7 +4,7 @@
 La JVM es la capa de software que permite que Java sea multiplataforma. Su objetivo es el concepto ***"Write Once, Run Anywhere"***. A diferencia de otros lenguajes que compilan directamente a código máquina (específico de un procesador), Java usa un paso intermedio.
 
 **El flujo de ejecución:**
-`Código Fuente (.java)` $\rightarrow$ `Compilador (javac)` $\rightarrow$ `Bytecode (.class)` $\rightarrow$ `JVM` $\rightarrow$ `Hardware`
+`Código Fuente (.java)` -> `Compilador (javac)` -> `Bytecode (.class)` ->`JVM` -> `Hardware`
 
 El **Bytecode** es un lenguaje intermedio que solo la JVM entiende. Esto significa que el mismo archivo `.class` funciona en Windows, Linux o Mac, siempre que haya una JVM instalada en el sistema.
 
@@ -23,12 +23,14 @@ Se encarga de buscar y cargar los archivos `.class` en la memoria. No solo los l
 
 ### B. El Motor de Ejecución (Execution Engine)
 Es el componente que traduce el bytecode a instrucciones reales del procesador:
+
 *   **Intérprete:** Ejecuta el código línea a línea. Es rápido para arrancar, pero lento en procesos repetitivos.
 *   **JIT (Just-In-Time Compiler):** El optimizador. Detecta el "código caliente" (partes que se repiten mucho), las compila directamente a código máquina y las guarda en caché para que la siguiente vez se ejecuten a velocidad nativa.
 *   **Garbage Collector (GC):** El sistema automático que libera la memoria eliminando objetos que ya no tienen referencias activas.
 
 ### C. Distribución de la Memoria (Runtime Data Areas)
 La JVM organiza la RAM en zonas específicas:
+
 *   **Metaspace:** Guarda la estructura de las clases, constantes y metadatos. Usa memoria nativa del sistema.
 *   **Heap (Montículo):** La zona más importante. Aquí viven todos los objetos creados con `new`. Es un espacio compartido por todos los hilos.
 *   **Stack (Pila):** Almacena variables locales y el rastro de llamadas a métodos. Cada hilo tiene su propia pila. Cuando un método termina, su marco se borra instantáneamente.
@@ -63,6 +65,7 @@ Para entender el Stack, olvida el código un segundo y piensa en una **pila de p
 
 #### 1. La Analogía de los Platos
 Imagina que tienes una pila de platos sobre la mesa:
+
 *   **Para añadir un plato:** Solo puedes ponerlo **arriba del todo**.
 *   **Para quitar un plato:** Solo puedes retirar el que está **arriba del todo**. No puedes sacar el de abajo sin tirar todos los demás.
 
@@ -73,6 +76,7 @@ En Java, la "pila" no es de platos, sino de **llamadas a métodos**. Cada vez qu
 
 **¿Qué hay dentro de cada "plato" (Frame)?**
 Cada marco de pila es una pequeña caja que contiene todo lo necesario para que ese método funcione:
+
 1.  **Variables Locales:** Las variables que declaras dentro del método (ej. `int x = 5`).
 2.  **Argumentos:** Los valores que le pasaste al método al llamarlo.
 3.  **Dirección de Retorno:** Una "nota" que le dice a la JVM: *"Cuando termines este método, vuelve exactamente a esta línea del método anterior"*.
@@ -96,6 +100,7 @@ Imagina este flujo: `Método A` $\rightarrow$ llama a `Método B` $\rightarrow$ 
 
 #### 4. ¿Por qué el Stack es tan rápido?
 A diferencia del **Heap** (donde el Garbage Collector tiene que buscar objetos por todo el montículo para ver cuáles borrar), el Stack es extremadamente eficiente porque:
+
 *   **No hay búsqueda:** La JVM solo tiene que mover un puntero hacia arriba o hacia abajo.
 *   **Borrado instantáneo:** No hace falta un recolector de basura; en cuanto el método termina, el marco desaparece automáticamente.
 
@@ -256,6 +261,7 @@ Cuando actives esto, verás líneas en la consola parecidas a esta:
 `[gc,perf,pid=1234] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 10M $\rightarrow$ 4M(20M), 0.0123456s`
 
 **Traducción de lo que significa:**
+
 *   **`GC(0)`**: Es la primera recolección de basura desde que arrancó el programa.
 *   **`Pause Young`**: Ha sido un **Minor GC** (solo ha limpiado la Generación Joven).
 *   **`10M $\rightarrow$ 4M`**: El Heap tenía 10 MB ocupados y, tras la limpieza, ahora solo tiene 4 MB. ¡Se liberaron 6 MB!
@@ -354,7 +360,7 @@ Java lanza versiones cada 6 meses, pero las más importantes son las **LTS (Long
 ## 8. Guía Práctica de Consola y Linux
 
 ### Compilar y Ejecutar
-1. **Compilar:** `javac HolaMundo.java` $\rightarrow$ genera `HolaMundo.class`.
+1. **Compilar:** `javac HolaMundo.java` -> genera `HolaMundo.class`.
 2. **Ejecutar:** `java HolaMundo` (sin el .class).
 3. **Ejecución rápida (Java 11+):** `java HolaMundo.java`.
 
@@ -390,11 +396,13 @@ Para crear un JAR, utilizamos la herramienta `jar` incluida en el JDK. Dependien
 #### A. El Empaquetado Simple (Librerías)
 A veces no queremos que el JAR sea ejecutable, sino que sea una "librería" que otros programas usarán. En este caso, simplemente agrupamos los archivos:
 `jar cvf MiLibreria.jar HolaMundo.class`
+
 *   Aquí, `c` indica que estamos creando (*create*), `v` nos muestra el proceso en consola (*verbose*) y `f` nos permite asignar un nombre al archivo (*file*).
 
 #### B. El Empaquetado Ejecutable (Aplicaciones)
 Para que un usuario pueda lanzar el programa simplemente con un comando, necesitamos indicarle a la JVM quién es la "clase jefe". En lugar de crear el archivo de manifiesto a mano, usamos el flag `e` (*entry point*):
 `jar cvfe MiPrograma.jar HolaMundo HolaMundo.class`
+
 *   Con este comando, le estamos diciendo a la JVM: *"Crea el archivo `MiPrograma.jar` y anota en el manifiesto que la ejecución comienza en la clase `HolaMundo`"*.
 
 ---
@@ -408,6 +416,7 @@ Una vez que tenemos el archivo `.jar`, la distribución es sencilla: solo necesi
 Lo potente de este método es que podemos combinar la ejecución del JAR con todo el **Tuning de la JVM** que aprendimos anteriormente. El JAR es el "qué" se ejecuta, y los flags son el "cómo" se ejecuta.
 
 **Ejemplos de despliegue real:**
+
 1.  **Pasando datos al programa:** Si el programa necesita argumentos externos, se añaden al final:
     `java -jar MiPrograma.jar configuracion.txt`
 2.  **Controlando el consumo de recursos:** Si sabemos que el programa es pesado, limitamos el Heap antes de lanzar el JAR:
@@ -421,18 +430,21 @@ Un SysAdmin no suele tener el código fuente, pero tiene acceso al proceso que c
 
 ### A. El Heap Dump
 Cuando un programa lanza un `OutOfMemoryError`, la JVM puede generar un archivo llamado **Heap Dump**. Es una foto exacta de todo lo que había en la memoria en el momento del crash.
+
 *   **Cómo automatizarlo:** Para que la JVM saque la foto sola al petar, usa este flag:
     `-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp/dump.hprof`
 *   **Cómo analizarlo:** Se usan herramientas como **Eclipse MAT (Memory Analyzer Tool)** o **VisualVM** para ver qué objeto se estaba "comiendo" la RAM.
 
 ### B. JStat: Monitorización en tiempo real
 `jstat` es una herramienta de consola que permite ver el estado del Garbage Collector sin detener el programa.
+
 *   **Comando:** `jstat -gc <pid> 1000`
     *(Muestra el estado del GC del proceso con el ID `<pid>` cada 1000ms).*
 *   **Qué mirar:** Si la columna de la *Old Generation* sube y no baja después de un Full GC, tienes una **fuga de memoria (memory leak)**.
 
 ### C. JStack: Analizar bloqueos (Deadlocks)
 Si el programa está "congelado" pero no consume CPU ni RAM, probablemente hay un bloqueo entre hilos.
+
 *   **Comando:** `jstack <pid>`
     *(Saca un "Thread Dump": una lista de todos los hilos y en qué línea de código están bloqueados).*
 
@@ -455,18 +467,10 @@ Java nació antes que Docker. Antiguamente, la JVM miraba la RAM total del servi
 
 ### Flags críticos para Docker (Java 10+):
 Para que la JVM sea "consciente" de que está en un contenedor, se usan estos flags:
+
 *   **`-XX:+UseContainerSupport`**: (Activado por defecto en versiones modernas). Hace que la JVM lea los límites de cgroups de Docker.
 *   **`-XX:MaxRAMPercentage=75.0`**: En lugar de poner un valor fijo como `-Xmx2g`, le decimos: *"Usa el 75% de la RAM que tenga asignada el contenedor"*. Esto es mucho más flexible si cambias el límite de RAM en Kubernetes sin querer tocar el comando de arranque.
 
 ---
 
-## 12. Resumen de Salud del Servidor (Checklist para el SysAdmin)
-
-Si el servidor va lento o el programa falla, el SysAdmin debe revisar en este orden:
-1.  **CPU alta $\rightarrow$** ¿Hay un bucle infinito o el GC está trabajando demasiado (GC Thrashing)? $\rightarrow$ *Revisar logs de GC*.
-2.  **RAM alta $\rightarrow$** ¿El Heap está lleno? $\rightarrow$ *Revisar `-Xmx` y hacer un Heap Dump*.
-3.  **Programa congelado $\rightarrow$** ¿Hay un Deadlock? $\rightarrow$ *Hacer un `jstack`*.
-4.  **Crash repentino $\rightarrow$** ¿Lo mató el OOM Killer de Linux? $\rightarrow$ *Revisar `dmesg | grep -i oom`*.
-
----
 
