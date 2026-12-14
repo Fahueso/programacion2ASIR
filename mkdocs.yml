@@ -11,7 +11,7 @@ nav:
     - UD5 - Colecciones (ArrayList): unidades/ud05.md
     - UD5 - Colecciones (Conjuntos y tablas hash): unidades/ud05b.md
     - UD6 - Proyecto Minecraft - herencia de clases: unidades/ud06.md
-   - Recursos:
+  - Recursos:
     - Documentación Dockers: recursos/dockers.md
     - Documentación JVM: recursos/FuncionamientoJVM.md
     - Documentación Java home: recursos/javahome.md
