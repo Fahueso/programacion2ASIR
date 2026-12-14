@@ -29,6 +29,7 @@ Este sitio recoge el material didáctico completo del módulo de **Programación
 | UD4 | [Programación Orientada a Objetos en Java (estáticos)](unidades/ud04b.md) |
 | UD5 | [Colecciones (ArrayList)](unidades/ud05.md) |
 | UD5 | [Colecciones (Conjuntos y tablas hash)](unidades/ud05b.md) |
+| UD5 | [Proyecto: Herencia con minecraft](unidades/ud06.md) |
 
 
 
